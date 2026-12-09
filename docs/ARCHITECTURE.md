@@ -52,7 +52,7 @@ Every feature declares `FEATURE_TIER` in its `index.ts`; `npm run arch` checks t
 | `core/state` | `createStore`, `createSelectors`, `resetAllStores` |
 | `core/translations` | the hand-rolled catalog (`en`, `it`), `useT`, `tr`; a module-level map holds catalog keys, never words |
 | `core/theme` | tokens, `spacing`, `screenGutter`, the accent, `themeFor` |
-| `core/design-system` | controls (`controls/<Name>/index.ios.tsx`, `index.android.tsx`, `types.ts`), layout, charts, display, states, icons, insets |
+| `core/design-system` | `components/` by role: controls (`controls/<Name>/index.ios.tsx`, `index.android.tsx`, `types.ts`), display, layout (with the insets), text, icons, charts, plus two app roles, `states` and `animation`; `theme/` holds `useStyles`. Differences from the kit's layout: the tokens and the themes live in `core/theme`, not in `design-system/tokens.ts` and `theme/`, and there is no `assets/` folder |
 | `core/navigation` | `routes`, header options and actions (`headerActions.ts`, one `sf` and one `material` name per action), the not-found page |
 | `core/haptics` | the `Haptics` Tag and the plain `haptics` vocabulary views call through `useHaptics` |
 | `core/clock`, `core/utils` | clock helpers; formatting, relative time, colour and small pure helpers |
