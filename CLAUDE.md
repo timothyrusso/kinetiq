@@ -50,7 +50,7 @@ Three sources, and no fourth:
 1. SF Symbols (`sf`) and Material Symbols (`md`) where an Expo UI or expo-router API takes them:
    the tab bar, `Stack.Toolbar`, native buttons and lists.
 2. MaterialIcons from `@expo/vector-icons`, rendered to an image, for Android surfaces that only
-   take an image source (header items, Compose icons). `features/core/design-system/icons/materialIcons.ts` renders them
+   take an image source (header items, Compose icons). `features/core/design-system/components/icons/materialIcons.ts` renders them
    once at bootstrap.
 3. Ionicons, via `@expo/vector-icons`, for every icon drawn in React Native content.
 
@@ -64,7 +64,7 @@ Both platforms must feel native. Where Expo UI has a control on one platform onl
 platform gets a fallback that follows its own conventions (HIG on iOS, Material 3 on Android);
 never ship one platform's look on the other.
 
-Controls live in `features/core/design-system/controls/<Name>/`. Import from `@expo/ui` (the universal API) first;
+Controls live in `features/core/design-system/components/controls/<Name>/`. Import from `@expo/ui` (the universal API) first;
 if the control is missing there, use `@expo/ui/swift-ui` in `index.ios.tsx` and
 `@expo/ui/jetpack-compose` in `index.android.tsx`, with a shared `types.ts`. A platform with
 nothing gets the React Native fallback in its own file. Callers import `@/features/core/design-system`
@@ -81,8 +81,8 @@ react-native-reusables patterns. Do not add a component library.
 ## Layout
 
 One source of truth per measurement. Spacing comes from `spacing` in `features/core/theme/tokens.ts`,
-bottom insets from `features/core/design-system/layout/insets.ts`, type from the `VARIANTS` table
-in `features/core/design-system/text/Text.tsx`,
+bottom insets from `features/core/design-system/components/layout/insets.ts`, type from the `VARIANTS` table
+in `features/core/design-system/components/text/Text.tsx`,
 the grouped-surface skin from `platformSurface`. A screen that hard-codes a number another
 screen also needs is a bug waiting to diverge, and this codebase has already paid for it twice:
 fifteen conflicting `BOTTOM_SPACE` constants, and two header components with different
@@ -94,7 +94,7 @@ vertical-centring maths.
 measured offsets are allowlisted in `layout.allow`.
 
 Metadata is never a joined string: rows and cards take `meta` and `tags` and draw them with
-`MetaLine`, `TagRow`, `StatTile` and `Badge` (`features/core/design-system/display/`). `joinMiddleDot` is for
+`MetaLine`, `TagRow`, `StatTile` and `Badge` (`features/core/design-system/components/display/`). `joinMiddleDot` is for
 accessibility labels only.
 
 The header is always the navigator's own (`ScreenHeader` sets the per-screen options). Only the

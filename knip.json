@@ -10,9 +10,9 @@
   ],
   "project": ["app/**/*.{ts,tsx}", "features/**/*.{ts,tsx}", "scripts/**/*.{js,ts}"],
   "paths": {
-    "@/features/core/design-system/controls/*": [
-      "features/core/design-system/controls/*/index.ios.tsx",
-      "features/core/design-system/controls/*/index.tsx"
+    "@/features/core/design-system/components/controls/*": [
+      "features/core/design-system/components/controls/*/index.ios.tsx",
+      "features/core/design-system/components/controls/*/index.tsx"
     ],
     "@/*": ["*"]
   },
