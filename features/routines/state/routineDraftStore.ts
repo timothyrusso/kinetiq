@@ -38,11 +38,11 @@ export const EMPTY_DRAFT: RoutineDraft = {
   defaultRestSeconds: 90,
 };
 
-/** The draft, with `use.<field>()` selectors. Written only by `useRoutineDraft`'s actions. */
-export const useRoutineDraftStore = createSelectors(
-  createStore<RoutineDraftStore>(set => ({
-    ...EMPTY_DRAFT,
-    patch: patch => set(patch),
-    reset: () => set(EMPTY_DRAFT),
-  })),
-);
+/** The draft. Written only by `useRoutineDraft`'s actions. */
+export const useRoutineDraftStore = createStore<RoutineDraftStore>(set => ({
+  ...EMPTY_DRAFT,
+  patch: patch => set(patch),
+  reset: () => set(EMPTY_DRAFT),
+}));
+
+export const routineDraftSelectors = createSelectors(useRoutineDraftStore);

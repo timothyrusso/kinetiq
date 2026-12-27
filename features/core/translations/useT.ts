@@ -8,7 +8,7 @@
  */
 import { useCallback, useMemo } from 'react';
 
-import { useLanguageStore } from '@/features/core/translations/state/languageStore';
+import { languageSelectors } from '@/features/core/translations/state/languageStore';
 import { localeTag, type TKey, type TVars, translate } from '@/features/core/translations/translate';
 
 export function useT(): {
@@ -16,7 +16,7 @@ export function useT(): {
   /** For `Intl` formatters: dates, times, numbers. */
   locale: string;
 } {
-  const language = useLanguageStore.use.language();
+  const language = languageSelectors.useLanguage();
   const t = useCallback((key: TKey, vars?: TVars) => translate(language, key, vars), [language]);
   const locale = useMemo(() => localeTag(language), [language]);
   return { t, locale };

@@ -33,7 +33,10 @@ import { Platform } from 'react-native';
 import { Presets } from 'react-native-pulsar';
 
 import type { HapticVocabulary } from '@/features/core/haptics/domain/entities/HapticPattern';
-import { useHapticsPreferencesStore } from '@/features/core/haptics/state/hapticsPreferencesStore';
+import {
+  hapticsPreferencesSelectors,
+  useHapticsPreferencesStore,
+} from '@/features/core/haptics/state/hapticsPreferencesStore';
 
 function fire(play: () => void): void {
   if (!useHapticsPreferencesStore.getState().enabled || Platform.isTV) return;
@@ -70,6 +73,6 @@ export const haptics: HapticVocabulary = {
 
 /** For onPress handlers that want the setting without importing the store twice. */
 export function useHaptics(): HapticVocabulary {
-  useHapticsPreferencesStore.use.enabled();
+  hapticsPreferencesSelectors.useEnabled();
   return haptics;
 }

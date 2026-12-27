@@ -4,7 +4,7 @@ import type { StrengthEntry } from '@/features/workouts/domain/schemas/StrengthE
 import type { WorkoutSession } from '@/features/workouts/domain/schemas/WorkoutSessionSchema';
 import { isInProgress } from '@/features/workouts/domain/utils/sessionStatus';
 import type { EntryPatch, SetPatch } from '@/features/workouts/domain/utils/sessionTransitions';
-import { useSessionStore } from '@/features/workouts/state/sessionStore';
+import { sessionSelectors, useSessionStore } from '@/features/workouts/state/sessionStore';
 
 const store = () => useSessionStore.getState();
 
@@ -42,11 +42,11 @@ export const sessionActions = {
  */
 export function useActiveSession() {
   return {
-    session: useSessionStore.use.session(),
-    hydrated: useSessionStore.use.hydrated(),
-    persistFailed: useSessionStore.use.persistFailed(),
-    awayNoticeSeconds: useSessionStore.use.awayNoticeSeconds(),
-    finishing: useSessionStore.use.finishing(),
+    session: sessionSelectors.useSession(),
+    hydrated: sessionSelectors.useHydrated(),
+    persistFailed: sessionSelectors.usePersistFailed(),
+    awayNoticeSeconds: sessionSelectors.useAwayNoticeSeconds(),
+    finishing: sessionSelectors.useFinishing(),
   };
 }
 

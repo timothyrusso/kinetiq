@@ -6,18 +6,18 @@ interface LanguageState {
   readonly setLanguage: (language: Language) => void;
 }
 
-const languageStore = createStore<LanguageState>(set => ({
-  language: 'system',
-  setLanguage: language => set({ language }),
-}));
-
 /**
  * The language copy renders in. The settings store owns the preference and mirrors it here
  * through {@link setLanguagePreference}, so translations read no feature above them.
  */
-export const useLanguageStore = createSelectors(languageStore);
+export const useLanguageStore = createStore<LanguageState>(set => ({
+  language: 'system',
+  setLanguage: language => set({ language }),
+}));
+
+export const languageSelectors = createSelectors(useLanguageStore);
 
 /** Mirrors the user's language preference into the translator. */
 export function setLanguagePreference(language: Language): void {
-  if (languageStore.getState().language !== language) languageStore.getState().setLanguage(language);
+  if (useLanguageStore.getState().language !== language) useLanguageStore.getState().setLanguage(language);
 }

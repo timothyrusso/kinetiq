@@ -4,7 +4,7 @@ const resets = new Set<() => void>();
 
 /**
  * A zustand store that registers for {@link resetAllStores}. Create each store once, at module
- * level, and expose it with `createSelectors`.
+ * level, and read it through `createSelectors`.
  */
 export function createStore<T extends object>(initializer: StateCreator<T>): UseBoundStore<StoreApi<T>> {
   const store = create<T>()(initializer);

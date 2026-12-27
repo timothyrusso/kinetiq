@@ -20,10 +20,10 @@ const URGENCY: Record<WatchInboxProblem, number> = { invalid: 2, outdated: 1, ve
 const outranks = (current: WatchInboxProblem | null, next: WatchInboxProblem) =>
   current !== null && URGENCY[current] > URGENCY[next];
 
-const inboxNoticeStore = createStore<InboxNoticeState>(set => ({
+export const useInboxNoticeStore = createStore<InboxNoticeState>(set => ({
   problem: null,
   report: problem => set(state => (outranks(state.problem, problem) ? state : { problem })),
   dismiss: () => set({ problem: null }),
 }));
 
-export const useInboxNoticeStore = createSelectors(inboxNoticeStore);
+export const inboxNoticeSelectors = createSelectors(useInboxNoticeStore);
