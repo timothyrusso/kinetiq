@@ -49,7 +49,7 @@ Every feature declares `FEATURE_TIER` in its `index.ts`; `npm run arch` checks t
 | `core/sqlite` | `SqliteLive` (expo-sqlite, WAL, foreign keys), the per-version migrations `v001` to `v012`, `SchemaStatus`, `clearAllUserData` and `resetLocalData` |
 | `core/lifecycle` | `BackgroundSync`, the port the bootstrap installs and `watch-sync` fills (below) |
 | `core/query` | `queryClient` (no TanStack retry for app errors, one for a plain query's unknown failure), `useEffectQuery` and `useEffectMutation` re-exported for facades, the app-state focus adapter |
-| `core/state` | `createStore`, `createSelectors`, `resetAllStores` |
+| `core/state` | `createStore`, `createSelectors` (one hook per key, read as `<name>Selectors.use<Key>()`), `resetAllStores` |
 | `core/translations` | the hand-rolled catalog (`en`, `it`), `useT`, `tr`; a module-level map holds catalog keys, never words |
 | `core/theme` | tokens, `spacing`, `screenGutter`, the accent, `themeFor` |
 | `core/design-system` | `components/` by role: controls (`controls/<Name>/index.ios.tsx`, `index.android.tsx`, `types.ts`), display, layout (with the insets), text, icons, charts, plus two app roles, `states` and `animation`; `theme/` holds `useStyles`. Differences from the kit's layout: the tokens and the themes live in `core/theme`, not in `design-system/tokens.ts` and `theme/`, and there is no `assets/` folder |
