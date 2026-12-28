@@ -31,3 +31,8 @@ agent-memory/README.md. Humans curate at PR review.
 - [2026-12-27] The first dev launch on `qa35` can pass the app's 5 second start deadline and show
   "Try again" and "Reset local data" for a moment. Wait for it to clear, never press reset, and
   report it only if it stays or a second launch shows it.
+- [2026-12-27] The dev client's floating gear covers header actions and row buttons, and a tap
+  there opens the dev menu: drag it to an empty spot with `adb shell input swipe` first.
+- [2026-12-27] On `qa35`, `agent-device fill` and `type` did not commit into the app's text fields:
+  tap the field and use `adb shell input text` (`%s` for a space). No keyboard shows then, so
+  Back leaves the screen instead of closing a keyboard.

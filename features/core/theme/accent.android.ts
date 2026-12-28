@@ -14,7 +14,7 @@ import { isDynamicColorAvailable, useMaterialColors } from '@expo/ui/jetpack-com
 import { useMemo } from 'react';
 import type { AccentColors } from '@/features/core/theme/accent';
 import type { AccentChoice, ThemeMode } from '@/features/core/theme/appearance';
-import { useAppearanceStore } from '@/features/core/theme/state/appearanceStore';
+import { appearanceSelectors } from '@/features/core/theme/state/appearanceStore';
 import { palette as brand } from '@/features/core/theme/tokens';
 import { withAlpha } from '@/features/core/utils';
 
@@ -34,7 +34,7 @@ function rgb(hex: string): string {
 }
 
 export function useAccentColors(mode: ThemeMode): AccentColors | null {
-  const choice = useAppearanceStore.use.accentColor();
+  const choice = appearanceSelectors.useAccentColor();
   const seed = SEEDS[choice];
   const palette = useMaterialColors({ colorScheme: mode, ...(seed ? { seedColor: seed } : {}) });
   const primary = rgb(palette.primary);

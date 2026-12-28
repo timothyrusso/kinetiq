@@ -8,7 +8,7 @@
 import { useMemo } from 'react';
 
 import type { AccentChoice, ThemeMode } from '@/features/core/theme/appearance';
-import { useAppearanceStore } from '@/features/core/theme/state/appearanceStore';
+import { appearanceSelectors } from '@/features/core/theme/state/appearanceStore';
 import { palette } from '@/features/core/theme/tokens';
 import { withAlpha } from '@/features/core/utils';
 
@@ -60,7 +60,7 @@ const PRESETS: Partial<Record<AccentChoice, Record<ThemeMode, Preset>>> = {
 };
 
 export function useAccentColors(mode: ThemeMode): AccentColors | null {
-  const choice = useAppearanceStore.use.accentColor();
+  const choice = appearanceSelectors.useAccentColor();
   return useMemo(() => {
     const preset = PRESETS[choice]?.[mode];
     if (!preset) return null;

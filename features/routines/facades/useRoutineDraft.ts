@@ -10,7 +10,12 @@ import {
 } from '@/features/exercises';
 import type { ItemChange } from '@/features/routines/domain/entities/ItemTarget';
 import { defaultItemTarget, patchItem } from '@/features/routines/domain/utils/itemTargets';
-import { EMPTY_DRAFT, type RoutineDraft, useRoutineDraftStore } from '@/features/routines/state/routineDraftStore';
+import {
+  EMPTY_DRAFT,
+  type RoutineDraft,
+  routineDraftSelectors,
+  useRoutineDraftStore,
+} from '@/features/routines/state/routineDraftStore';
 import type { NewRoutine } from '@/features/routines/useCases/createRoutine';
 
 const store = useRoutineDraftStore;
@@ -133,12 +138,12 @@ type RoutineDraftActions = typeof actions;
  */
 export function useRoutineDraft(): { readonly draft: RoutineDraft; readonly actions: RoutineDraftActions } {
   const language = useCatalogLanguage();
-  const status = store.use.status();
-  const touched = store.use.touched();
-  const name = store.use.name();
-  const items = store.use.items();
-  const picked = store.use.snapshots();
+  const status = routineDraftSelectors.useStatus();
+  const touched = routineDraftSelectors.useTouched();
+  const name = routineDraftSelectors.useName();
+  const items = routineDraftSelectors.useItems();
+  const picked = routineDraftSelectors.useSnapshots();
   const snapshots = useMemo(() => picked.map(snapshot => snapshotInLanguage(snapshot, language)), [picked, language]);
-  const defaultRestSeconds = store.use.defaultRestSeconds();
+  const defaultRestSeconds = routineDraftSelectors.useDefaultRestSeconds();
   return { draft: { status, touched, name, items, snapshots, defaultRestSeconds }, actions };
 }

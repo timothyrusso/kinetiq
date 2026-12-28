@@ -6,21 +6,21 @@ interface AppearanceState extends AppearancePreferences {
   readonly setAppearance: (preferences: AppearancePreferences) => void;
 }
 
-const appearanceStore = createStore<AppearanceState>(set => ({
+/**
+ * The appearance the theme is built from. The settings store owns the preferences and mirrors
+ * them here through {@link setAppearancePreferences}, so the theme reads no feature above it.
+ */
+const useAppearanceStore = createStore<AppearanceState>(set => ({
   themePreference: 'system',
   accentColor: 'kinetiq',
   setAppearance: preferences => set(preferences),
 }));
 
-/**
- * The appearance the theme is built from. The settings store owns the preferences and mirrors
- * them here through {@link setAppearancePreferences}, so the theme reads no feature above it.
- */
-export const useAppearanceStore = createSelectors(appearanceStore);
+export const appearanceSelectors = createSelectors(useAppearanceStore);
 
 /** Mirrors the user's appearance preferences into the theme. */
 export function setAppearancePreferences(preferences: AppearancePreferences): void {
-  const current = appearanceStore.getState();
+  const current = useAppearanceStore.getState();
   if (current.themePreference === preferences.themePreference && current.accentColor === preferences.accentColor) {
     return;
   }

@@ -17,7 +17,7 @@ interface BootState {
  * without running the migrations again, and a development build's double effect must not start a
  * second launch.
  */
-const bootStore = createStore<BootState>(set => ({
+export const useBootStore = createStore<BootState>(set => ({
   phase: 'idle',
   failure: null,
   starting: () => set({ phase: 'starting', failure: null }),
@@ -26,4 +26,4 @@ const bootStore = createStore<BootState>(set => ({
   failed: failure => set({ phase: 'failed', failure }),
 }));
 
-export const useBootStore = createSelectors(bootStore);
+export const bootSelectors = createSelectors(useBootStore);

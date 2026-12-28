@@ -1,5 +1,5 @@
 import { useCallback } from 'react';
-import { useBootStore } from '@/features/bootstrap/state/bootStore';
+import { bootSelectors, useBootStore } from '@/features/bootstrap/state/bootStore';
 import { runBootstrap } from '@/features/bootstrap/useCases/runBootstrap';
 import { useEffectMutation } from '@/features/core/query';
 
@@ -37,8 +37,8 @@ export function useBootstrap() {
   );
   const markSlow = useCallback(() => useBootStore.getState().slow(), []);
   return {
-    phase: useBootStore.use.phase(),
-    failure: useBootStore.use.failure(),
+    phase: bootSelectors.usePhase(),
+    failure: bootSelectors.useFailure(),
     start,
     retry,
     restart: launch,

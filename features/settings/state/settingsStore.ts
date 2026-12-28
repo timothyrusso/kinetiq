@@ -1,5 +1,5 @@
 import { setHapticsPreferences } from '@/features/core/haptics';
-import { createSelectors, createStore } from '@/features/core/state';
+import { createStore } from '@/features/core/state';
 import { setAppearancePreferences } from '@/features/core/theme';
 import { setLanguagePreference } from '@/features/core/translations';
 import { DEFAULT_SETTINGS, type Settings } from '@/features/settings/domain/schemas/SettingsSchema';
@@ -22,7 +22,7 @@ interface SettingsStoreState {
  * the whole tree on every keystroke in a text field. Writes are optimistic; the autosave Layer
  * persists them behind a debounce.
  */
-const settingsStore = createStore<SettingsStoreState>(set => ({
+export const useSettingsStore = createStore<SettingsStoreState>(set => ({
   settings: DEFAULT_SETTINGS,
   writes: 0,
   hydrate: stored => set({ settings: normaliseSettings(stored) }),
@@ -36,33 +36,31 @@ const settingsStore = createStore<SettingsStoreState>(set => ({
 // NOTE: the core concerns below settings (translations, theme, haptics) keep their own copy of the
 // preferences they need, so they depend on nothing above them. Subscribed first, so the copies are
 // current before any component's listener runs and a render never sees the two disagree.
-settingsStore.subscribe(({ settings }, previous) => {
+useSettingsStore.subscribe(({ settings }, previous) => {
   if (settings === previous.settings) return;
   setLanguagePreference(settings.language);
   setAppearancePreferences({ themePreference: settings.themeMode, accentColor: settings.accentColor });
   setHapticsPreferences({ enabled: settings.hapticsEnabled, restCountdown: settings.restCountdownHaptics });
 });
 
-export const useSettingsStore = createSelectors(settingsStore);
-
 /** The settings now, for code outside React. */
 export function getSettings(): Settings {
-  return settingsStore.getState().settings;
+  return useSettingsStore.getState().settings;
 }
 
 /** Replaces the settings wholesale at boot, without persisting them. */
 export function hydrateSettings(stored: unknown): void {
-  settingsStore.getState().hydrate(stored);
+  useSettingsStore.getState().hydrate(stored);
 }
 
 /** Applies `patch` now; the autosave persists it. */
 export function updateSettings(patch: SettingsPatch): void {
-  settingsStore.getState().update(patch);
+  useSettingsStore.getState().update(patch);
 }
 
 /** Calls `listener` after every change to the settings. Returns the unsubscribe. */
 export function subscribeSettings(listener: () => void): () => void {
-  return settingsStore.subscribe(({ settings }, previous) => {
+  return useSettingsStore.subscribe(({ settings }, previous) => {
     if (settings !== previous.settings) listener();
   });
 }

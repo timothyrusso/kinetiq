@@ -9,7 +9,7 @@ import { useMemo } from 'react';
 import { useColorScheme, useWindowDimensions } from 'react-native';
 import { useAccentColors } from '@/features/core/theme/accent';
 import type { ThemeMode } from '@/features/core/theme/appearance';
-import { useAppearanceStore } from '@/features/core/theme/state/appearanceStore';
+import { appearanceSelectors } from '@/features/core/theme/state/appearanceStore';
 import {
   fontSize,
   lineHeight,
@@ -325,7 +325,7 @@ export function themeFor(mode: ThemeMode): Theme {
  */
 export function useAppTheme(): Theme {
   const systemDark = useColorScheme() === 'dark';
-  const preference = useAppearanceStore.use.themePreference();
+  const preference = appearanceSelectors.useThemePreference();
   const resolved: ThemeMode = preference === 'system' ? (systemDark ? 'dark' : 'light') : preference;
   const { width, height } = useWindowDimensions();
   const base = useThemeFor(resolved, Math.max(width, height));

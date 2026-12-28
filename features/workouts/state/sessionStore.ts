@@ -118,7 +118,7 @@ function clockOn(state: State, now: number): Partial<State> {
  * A failed write is a flag, not a rollback: the UI stays live and says it is not saving. The
  * clock is a flag here and a fiber there, so a screen unmount cannot lose a second.
  */
-const sessionStore = createStore<SessionStoreState>((set, get) => {
+export const useSessionStore = createStore<SessionStoreState>((set, get) => {
   const transition = (change: (session: WorkoutSession) => WorkoutSession) =>
     set(state => (state.session === null ? {} : applied(state, change(state.session))));
 
@@ -282,10 +282,10 @@ const sessionStore = createStore<SessionStoreState>((set, get) => {
 // NOTE: the core's copy of "a workout is in progress", which the tab screens and the reminder
 // scheduler read without depending on this feature. Subscribed at creation, so it is current
 // before any component's listener runs.
-sessionStore.subscribe(({ session }, previous) => {
+useSessionStore.subscribe(({ session }, previous) => {
   if (session === previous.session) return;
   setSessionInProgress(isInProgress(session));
 });
 
-/** The session store, with a selector hook per key. */
-export const useSessionStore = createSelectors(sessionStore);
+/** A selector hook per key of the session store. */
+export const sessionSelectors = createSelectors(useSessionStore);
